@@ -359,6 +359,12 @@
      * GET /api/v1/homepage
      * @returns Promise<{ hero_slides, reviews_count, featured_products }>
      */
+    getPassport: function (token) {
+      return apiCall('GET', '/passport', { headers: { Authorization: 'Bearer ' + token } });
+    },
+    savePassport: function (stamps, token) {
+      return apiCall('POST', '/passport', { body: { stamps: stamps }, headers: { Authorization: 'Bearer ' + token } });
+    },
     getPoll: function (token) {
       return apiCall('GET', '/poll', { headers: token ? { Authorization: 'Bearer ' + token } : {} });
     },

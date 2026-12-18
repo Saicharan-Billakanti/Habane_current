@@ -20,6 +20,26 @@
   function save(d) { try { localStorage.setItem(key(), JSON.stringify(d)); } catch (e) {} }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  /* Server sync: stamps follow the account across devices; local copy is the offline fallback. */
+  function push(stamps) {
+    if (!habaneApi.savePassport || !habaneAuth.getToken) return Promise.resolve(null);
+    return habaneAuth.getToken().then(function (t) { return t ? habaneApi.savePassport(stamps, t) : null; }).catch(function () { return null; });
+  }
+  function sync() {
+    if (!habaneApi.getPassport || !habaneAuth.getToken) return;
+    habaneAuth.getToken().then(function (t) { return t ? habaneApi.getPassport(t) : null; }).then(function (res) {
+      if (!res) return;
+      var local = load(), remote = res.stamps || {}, merged = Object.assign({}, local), toPush = {};
+      STAMPS.forEach(function (s) {
+        var a = local[s.id], b = remote[s.id];
+        if (b && (!a || b < a)) merged[s.id] = b;
+        if (merged[s.id] && !b) toPush[s.id] = merged[s.id];
+      });
+      save(merged); paintFab(); if (panel && !panel.hidden) paintPanel();
+      if (Object.keys(toPush).length) push(toPush);
+    }).catch(function () {});
+  }
+
   function toast(m) {
     if (window.toast) return window.toast(m);
     var t = document.createElement('div'); t.textContent = m;
@@ -30,6 +50,7 @@
     if (!user) return;
     var d = load(); if (d[id]) return;
     d[id] = new Date().toISOString(); save(d);
+    var one = {}; one[id] = d[id]; push(one);
     var s = STAMPS.filter(function (x) { return x.id === id; })[0];
     toast('Passport stamped: ' + s.name + ' ' + s.icon);
     paintFab(); if (panel && !panel.hidden) paintPanel();
@@ -100,7 +121,7 @@
   function onUser(u) {
     var changed = (u && u.id) !== (user && user.id);
     user = u || null; ensureUi();
-    if (user && changed) { award('boarded'); trackVisit(); }
+    if (user && changed) { award('boarded'); trackVisit(); sync(); }
     paintFab(); if (!user && panel) panel.hidden = true;
   }
   habaneAuth.onAuthChange(onUser);
