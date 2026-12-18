@@ -2004,3 +2004,18 @@ h1,h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;l
   .footer__top{grid-template-columns:repeat(3,max-content)}
   .footer__brand{grid-column:1/-1;max-width:none}
 }
+
+/* v156 — bulb: inner dot stays solid, only the outer halo pulses */
+.system-label i{animation:none!important;position:relative;opacity:1}
+.system-label i::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--aurora);opacity:.35;animation:bulb-halo 1.8s ease-in-out infinite;pointer-events:none}
+.system-label--dark i::before{background:var(--midnight)}
+@keyframes bulb-halo{0%,100%{transform:scale(.7);opacity:.12}50%{transform:scale(1.6);opacity:.5}}
+.announcement__signal i{animation:none!important;opacity:1;transform:none}
+/* matcher recommendation image — larger */
+.matcher__object{min-height:340px}
+.matcher__object img.product-photo{width:min(100%,340px);height:340px;object-fit:contain}
+/* parallax media */
+[data-parallax]{will-change:transform}
+.product-card__media,.blog-card__media,.hero-carousel__slide{overflow:hidden}
+.product-card__media img.product-photo,.blog-card__media img{transform:translate3d(0,var(--py,0px),0) scale(1.12);transition:transform .12s linear}
+@media(prefers-reduced-motion:reduce){.product-card__media img.product-photo,.blog-card__media img{transform:none;transition:none}}

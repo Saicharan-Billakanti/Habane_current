@@ -359,6 +359,13 @@
      * GET /api/v1/homepage
      * @returns Promise<{ hero_slides, reviews_count, featured_products }>
      */
+    getPoll: function (token) {
+      return apiCall('GET', '/poll', { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+    },
+    votePoll: function (optionId, token) {
+      return apiCall('POST', '/poll', { body: { option_id: optionId }, headers: { Authorization: 'Bearer ' + token } });
+    },
+
     getHomepage: function () {
       return apiCall('GET', '/homepage');
     },
@@ -725,6 +732,11 @@
     /** Returns currently logged-in user object or null */
     getUser: function () {
       return _currentUser;
+    },
+
+    /** Resolves to the current access token (or null) */
+    getToken: function () {
+      return _sb.auth.getSession().then(function (r) { return (r.data.session && r.data.session.access_token) || null; });
     },
 
     /** True if a user is logged in */

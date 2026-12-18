@@ -156,7 +156,7 @@ const state = {
 
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const money=n=>window.habaneCurrency?window.habaneCurrency.format(n,0):new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 let lenisInstance=null;
 const lock=v=>{document.body.classList.toggle('is-locked',v);if(lenisInstance){v?lenisInstance.stop():lenisInstance.start()}};
 function toast(message){const el=$('[data-toast]');el.textContent=message;el.classList.add('is-visible');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('is-visible'),2200)}
@@ -1602,7 +1602,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('[data-search-
 if($$('[data-region]').length){
   const regionBtns=$$('[data-region]');
   let regionName='Germany';
-  function setRegion(code,loc){
+  function setRegion(code,loc,applyFx){
     const cleanCode=(code||'DE').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2)||'DE';
     window.__habaneCountry=cleanCode;
     try{ regionName=new Intl.DisplayNames([loc||'en'],{type:'region'}).of(cleanCode)||cleanCode; }catch(e){ regionName=cleanCode; }
@@ -1630,12 +1630,12 @@ if($$('[data-region]').length){
   function detectRegion(){
     fetch('https://get.geojs.io/v1/ip/geo.json',{signal:AbortSignal.timeout?AbortSignal.timeout(4000):undefined})
       .then(r=>r.ok?r.json():Promise.reject())
-      .then(data=>{ if(data&&data.country_code&&!readSaved()) setRegion(data.country_code,loc); })
-      .catch(()=>{ if(!readSaved()) setRegion('DE','de-DE'); });
+      .then(data=>{ if(data&&data.country_code&&!readSaved()) setRegion(data.country_code,loc,true); })
+      .catch(()=>{ if(!readSaved()) setRegion('DE','de-DE',true); });
   }
 
   const saved=readSaved();
-  if(saved) setRegion(saved,loc); else detectRegion();
+  if(saved) setRegion(saved,loc,true); else detectRegion();
 
   let picker=null;
   function buildPicker(){
@@ -1666,7 +1666,7 @@ if($$('[data-region]').length){
       if(e.target.closest('[data-region-close]')){ closePicker(); return; }
       if(e.target.closest('[data-region-auto]')){ writeSaved(null); detectRegion(); closePicker(); toast('Shipping region: detecting automatically'); return; }
       const b=e.target.closest('button[data-code]');
-      if(b){ writeSaved(b.dataset.code); setRegion(b.dataset.code,loc); closePicker(); toast('Shipping region set to '+regionName); }
+      if(b){ writeSaved(b.dataset.code); setRegion(b.dataset.code,loc,true); closePicker(); toast('Shipping region set to '+regionName); }
     });
     document.body.appendChild(picker);
   }
@@ -2369,7 +2369,8 @@ document.addEventListener('click',e=>{
   function buildProductCard(p, index, total) {
     var img   = bestImage(p);
     var price = fmt(p.price, p.currency || 'EUR');
-    var badge = p.badge ? '<span class="product-badge">' + p.badge + '</span>' : '';
+    var badgeText = p.badge || ({carry:'Carry',luggage:'Luggage',system:'Travel system',tech:'Tech Layer',accessories:'Accessories'}[String(p.category||'').toLowerCase()]) || (p.category ? String(p.category).replace(/[-_]/g,' ').replace(/^./,function(c){return c.toUpperCase();}) : 'Object');
+    var badge = '<span class="product-badge">' + badgeText + '</span>';
     var num   = String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
     var code  = p.code || 'OBJ / ' + String(index + 1).padStart(2, '0');
     var oos   = !p.in_stock ? ' product-card--out-of-stock' : '';
@@ -3019,4 +3020,26 @@ document.addEventListener('click',e=>{
     qsa('[data-store-email]').forEach(function (el) { el.textContent = store.support_email; if (el.tagName === 'A') el.href = 'mailto:' + store.support_email; });
   }).catch(function () {});
 
+})();
+
+/* Parallax media: images inside cards drift slightly against the scroll. */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight;
+    document.querySelectorAll('.product-card__media img.product-photo,.blog-card__media img,[data-parallax]').forEach(function(img){
+      var host=img.parentElement; if(!host) return;
+      var r=host.getBoundingClientRect();
+      if(r.bottom<-100||r.top>vh+100) return;
+      var p=((r.top+r.height/2)-vh/2)/vh; // -1..1
+      img.style.setProperty('--py',(p*-18).toFixed(1)+'px');
+    });
+  }
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  setInterval(req,1500); // picks up cards rendered later by the API
+  req();
 })();
