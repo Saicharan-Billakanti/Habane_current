@@ -5,23 +5,13 @@
   var EUR = 'AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK'.split(' ');
   var MAP = { GB:'GBP', US:'USD', CA:'CAD', AU:'AUD', NZ:'NZD', CH:'CHF', IN:'INR', JP:'JPY', KR:'KRW', CN:'CNY', HK:'HKD', SG:'SGD', AE:'AED', SA:'SAR', IL:'ILS', TR:'TRY', ZA:'ZAR', EG:'EGP', NG:'NGN', MX:'MXN', BR:'BRL', AR:'ARS', CL:'CLP', DK:'DKK', SE:'SEK', NO:'NOK', IS:'ISK', PL:'PLN', CZ:'CZK', HU:'HUF', RO:'RON', BG:'BGN' };
   EUR.forEach(function (c) { MAP[c] = 'EUR'; });
-  var FALLBACK = { EUR:1, USD:1.073, GBP:0.8387, CAD:1.547, AUD:1.66, NZD:2.004, CHF:0.9296, INR:99.03, JPY:172.8, KRW:1442.0, CNY:7.194, HKD:8.404, SGD:1.396, AED:3.94, SAR:4.008, ILS:3.575, TRY:55.14, ZAR:18.97, EGP:58.1, NGN:1477.0, MXN:21.4, BRL:6.078, ARS:1737.0, CLP:1087.0, DKK:7.476, SEK:11.3, NOK:10.73, ISK:136.4, PLN:4.447, CZK:24.5, HUF:365.9, RON:5.348, BGN:1.946 };
+  var FALLBACK = { EUR:1, USD:1.08, GBP:0.85, CAD:1.47, AUD:1.65, NZD:1.78, CHF:0.95, INR:90, JPY:165, KRW:1480, CNY:7.8, HKD:8.4, SGD:1.45, AED:3.97, SAR:4.05, ILS:4.0, TRY:35, ZAR:20, EGP:52, NGN:1700, MXN:19.5, BRL:5.5, ARS:1000, CLP:1000, DKK:7.46, SEK:11.3, NOK:11.6, ISK:150, PLN:4.3, CZK:25, HUF:395, RON:4.97, BGN:1.96 };
   var rates = FALLBACK;
   try { var c = JSON.parse(localStorage.getItem(RATE_KEY) || 'null'); if (c && c.r) rates = Object.assign({}, FALLBACK, c.r); if (!c || Date.now() - c.t > 43200000) refresh(); } catch (e) { refresh(); }
-  function save(found) {
-    rates = Object.assign({}, FALLBACK, found);
-    try { localStorage.setItem(RATE_KEY, JSON.stringify({ t: Date.now(), r: found })); } catch (e) {}
-  }
-  function getJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  // Same sources, in the same order, as the backend uses to charge.
   function refresh() {
     try {
-      getJson('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json').then(function (d) {
-        var found = {};
-        Object.keys(FALLBACK).forEach(function (c) { if (d.eur[c.toLowerCase()] > 0) found[c] = d.eur[c.toLowerCase()]; });
-        save(found);
-      }).catch(function () {
-        return getJson('https://open.er-api.com/v6/latest/EUR').then(function (d) { if (d.rates) save(d.rates); });
+      fetch('https://open.er-api.com/v6/latest/EUR').then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.rates) { localStorage.setItem(RATE_KEY, JSON.stringify({ t: Date.now(), r: d.rates })); rates = Object.assign({}, FALLBACK, d.rates); }
       }).catch(function () {});
     } catch (e) {}
   }

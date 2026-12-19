@@ -255,7 +255,7 @@
 
   <script>window.HABANE_CONFIG = { baseUrl: "https://habane-backend.my3-digital-in.workers.dev", imageBaseUrl: "https://ocssuiuxxdybrjnguoop.supabase.co/storage/v1/object/public/product-images", supabaseUrl: "https://ocssuiuxxdybrjnguoop.supabase.co", supabaseAnonKey: "sb_publishable_aiNrhOGAPThDrf6PsEbGHg_lQ1_2N6R" };</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="assets/currency.js?v=3"></script>
+  <script src="assets/currency.js?v=2"></script>
   <script src="assets/api.js?v=161"></script>
   <script>
     (function () {
@@ -420,7 +420,6 @@
         var input = {
           items:              items,
           email:              document.getElementById('co-email').value.trim(),
-          currency:           window.habaneCurrency ? window.habaneCurrency.code() : undefined,
           shipping_address:   shippingAddress,
           discount_code:      _discountCode || undefined,
           newsletter_opt_in:  document.getElementById('co-newsletter').checked,
@@ -486,7 +485,7 @@
     })();
   </script>
 <script>
-(function(){var c=window.habaneCurrency;if(!c||c.code()==='EUR')return;var t=document.getElementById('co-total');if(!t||!t.parentNode)return;var n=document.createElement('p');n.style.cssText='font-size:11px;opacity:.65;margin:6px 0 0';n.textContent='Converted to '+c.code()+' from EUR. The payment page shows the exact amount before you pay.';t.parentNode.appendChild(n);})();
+(function(){var c=window.habaneCurrency;if(!c||c.code()==='EUR')return;var t=document.getElementById('co-total');if(!t||!t.parentNode)return;var n=document.createElement('p');n.style.cssText='font-size:11px;opacity:.65;margin:6px 0 0';n.textContent='Prices shown in '+c.code()+' as an estimate. Your card is charged in EUR at checkout.';t.parentNode.appendChild(n);})();
 </script>
 </body>
 </html>
