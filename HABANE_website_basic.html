@@ -2250,10 +2250,10 @@ html { scroll-behavior: auto; }
             </div>
             <p class="newsletter__note">No spam. Unsubscribe at any time.</p>
             <div class="newsletter__socials">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="newsletter__social">Instagram</a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="newsletter__social">TikTok</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="newsletter__social">LinkedIn</a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="newsletter__social">YouTube</a>
+              <a href="https://www.instagram.com/habaneway/" target="_blank" rel="noopener noreferrer" class="newsletter__social">Instagram</a>
+              <a href="https://www.facebook.com/habaneway" target="_blank" rel="noopener noreferrer" class="newsletter__social">Facebook</a>
+              <a href="https://www.linkedin.com/company/habane/" target="_blank" rel="noopener noreferrer" class="newsletter__social">LinkedIn</a>
+              <a href="https://www.youtube.com/@habaneway" target="_blank" rel="noopener noreferrer" class="newsletter__social">YouTube</a>
             </div>
           </div>
         </div>
@@ -3021,24 +3021,41 @@ if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches && !
 (function() {
   const input = document.getElementById('newsletter-email');
   const submit = document.getElementById('newsletter-submit');
-  if (submit && input) {
-    submit.addEventListener('click', (e) => {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (val && val.includes('@')) {
-        submit.textContent = 'Subscribed ✓';
-        submit.style.background = 'var(--aurora)';
-        submit.style.color = 'var(--midnight-deep)';
-        input.value = '';
-        input.placeholder = 'Welcome to the movement';
-        input.disabled = true;
-      } else {
-        input.focus();
-        input.style.outline = '1px solid var(--aurora)';
-        setTimeout(() => input.style.outline = '', 1500);
-      }
-    });
-  }
+  const note = document.querySelector('.newsletter__note');
+  if (!submit || !input) return;
+  submit.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email || !input.checkValidity()) {
+      input.focus();
+      input.style.outline = '1px solid var(--aurora)';
+      setTimeout(() => input.style.outline = '', 1500);
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Joining…';
+    try {
+      // Same signup as the rest of the site: saved in the admin and sent to Mailchimp.
+      const res = await fetch(window.HABANE_CONFIG.baseUrl + '/api/v1/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, consent_text: 'I agree to receive the HABÄNE newsletter.', source: 'website-connect' })
+      });
+      const reply = await res.json();
+      if (!reply.success) throw new Error(reply.error && reply.error.message);
+      submit.textContent = 'Subscribed ✓';
+      if (note) note.textContent = 'No spam. Unsubscribe at any time.';
+      submit.style.background = 'var(--aurora)';
+      submit.style.color = 'var(--midnight-deep)';
+      input.value = '';
+      input.placeholder = 'Welcome to the movement';
+      input.disabled = true;
+    } catch (err) {
+      submit.disabled = false;
+      submit.textContent = 'Subscribe ↗';
+      if (note) note.textContent = 'Could not subscribe you just now. Please try again.';
+    }
+  });
 })();
 
 // ── SURVEY VOTE ──
