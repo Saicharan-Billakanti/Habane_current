@@ -2506,11 +2506,7 @@ button { color: inherit; }
 
   <dialog class="film-dialog" data-film-dialog data-lenis-prevent>
     <button type="button" class="film-dialog__close" data-film-close aria-label="Close movement film">Close ×</button>
-    <div class="film-dialog__screen">
-      <div class="film-dialog__pulse"></div>
-      <p>Movement film placeholder</p>
-      <span>Replace this layer with your launch video.</span>
-    </div>
+    <video data-film-video src="assets/movement-film.mp4" controls playsinline preload="none" style="display:block;width:100%;max-height:85vh;background:#000"></video>
   </dialog>
   
   <section class="origin-ribbon" aria-label="Trusted Origin">
@@ -2833,8 +2829,12 @@ function selectProduct(key, tab) {
 tabs.forEach(tab => tab.addEventListener('click', () => selectProduct(tab.dataset.product, tab)));
 
 filmButton?.addEventListener('click', () => {
-  if (typeof filmDialog.showModal === 'function') filmDialog.showModal();
+  if (typeof filmDialog.showModal !== 'function') return;
+  filmDialog.showModal();
+  filmDialog.querySelector('[data-film-video]').play().catch(() => {});
 });
+// Covers the close button, a click outside and the Escape key.
+filmDialog?.addEventListener('close', () => filmDialog.querySelector('[data-film-video]').pause());
 filmClose?.addEventListener('click', () => filmDialog.close());
 filmDialog?.addEventListener('click', event => {
   const bounds = filmDialog.getBoundingClientRect();
