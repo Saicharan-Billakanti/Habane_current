@@ -2171,7 +2171,7 @@ function ensureCategoryMenu(){
       <a href="shop.html?category=carry" class="category-menu__link" data-nav-category>Carry <i>→</i></a>
       <a href="shop.html?category=system" class="category-menu__link" data-nav-category>System <i>→</i></a>
       <a href="shop.html?category=accessory" class="category-menu__link" data-nav-category>Accessories <i>→</i></a>
-      <button type="button" class="category-menu__join" data-join-open>Join community <span>→</span></button>
+      <button type="button" class="category-menu__join" data-join-open>Membership card <span>→</span></button>
     </div>`);
   return $('[data-category-menu]');
 }
