@@ -37,6 +37,38 @@
     for (i = 0; i < a.length; i++) a[i].textContent = code() + ' (' + symbol() + ')';
     for (i = 0; i < b.length; i++) b[i].textContent = (EUR.indexOf(cc) > -1 ? 'EU' : cc) + ' / EN';
   }
+  // Every euro amount written on the page (static text, store content, scripts) is converted where it appears.
+  var AMOUNT = /€\s?(\d[\d.,]*\d|\d)|(\d[\d.,]*\d|\d)\s?€/g;
+  function toNumber(s, german) {
+    if (german || /^\d{1,3}(\.\d{3})+$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));
+    return Number(s.replace(/,/g, ''));
+  }
+  function convertText(node) {
+    var t = node.nodeValue, el = node.parentElement;
+    if (t.indexOf('€') < 0 || !el || el.closest('script,style,textarea,[contenteditable="true"],[data-footer-currency]')) return;
+    var n = t.replace(AMOUNT, function (m, after, before) {
+      var v = toNumber(after || before, !!before);
+      return isFinite(v) ? format(v, v % 1 ? undefined : 0) : m;
+    });
+    if (n !== t) node.nodeValue = n;
+  }
+  function convertPage(root) {
+    if (code() === 'EUR' || !root) return;
+    if (root.nodeType === 3) return convertText(root);
+    var w = document.createTreeWalker(root, 4), list = [], x;
+    while ((x = w.nextNode())) list.push(x);
+    list.forEach(convertText);
+  }
+  function start() {
+    paintFooter();
+    convertPage(document.body);
+    new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        if (r.type === 'characterData') convertPage(r.target);
+        else Array.prototype.forEach.call(r.addedNodes, convertPage);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
   function setCountry(c2) {
     c2 = String(c2 || '').toUpperCase();
     if (!c2) return;
@@ -44,9 +76,11 @@
     cc = c2;
     try { localStorage.setItem(KEY, cc); } catch (e) {}
     paintFooter();
-    // Prices already on screen were drawn in the old currency; redraw them with a one-time reload.
-    if (used && used !== code()) { try { if (sessionStorage.getItem('habane_fx_reload') !== code()) { sessionStorage.setItem('habane_fx_reload', code()); location.reload(); } } catch (e) {} }
+    // Amounts already on screen are in the old currency: reload to redraw them.
+    // Only if the choice was saved, otherwise the reloaded page would ask again and loop.
+    if (used && used !== code()) { try { if (localStorage.getItem(KEY) === cc) location.reload(); } catch (e) {} }
+    else if (before !== code()) convertPage(document.body);
   }
   g.habaneCurrency = { setCountry: setCountry, format: format, convert: convert, code: code, symbol: symbol, paintFooter: paintFooter };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintFooter); else paintFooter();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })(window);
