@@ -919,6 +919,11 @@ button { color: inherit; }
 
 
 /* — STUDIO NOTEBOOK REDESIGN — */
+.nb-side { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--midnight); border: 1px solid rgba(10,15,90,.18); box-shadow: 0 8px 22px rgba(10,15,90,.25); font-size: 20px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.nb-side--prev { left: -24px; }
+.nb-side--next { right: -24px; }
+.nb-side:hover:not(:disabled) { background: var(--midnight); color: #fff; }
+.nb-side:disabled { opacity: .35; cursor: default; }
 .studio-redesign { display: flex; background: #fafbfc; min-height: 700px; padding: 40px; gap: 40px; overflow: hidden; align-items: stretch; }
 .studio__left { flex: 0 0 280px; padding: 40px 0; }
 .studio__label { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: rgba(10,15,90,.6); text-transform: uppercase; margin-bottom: 40px; }
@@ -2123,6 +2128,8 @@ button { color: inherit; }
         <div class="studio__right">
           <!-- The Binder -->
           <div class="binder">
+            <button class="nb-side nb-side--prev" type="button" data-nb="prev" aria-label="Previous page" disabled>&larr;</button>
+            <button class="nb-side nb-side--next" type="button" data-nb="next" aria-label="Next page">&rarr;</button>
             <!-- Notebook Pages Wrapper -->
             <div class="notebook-pages">
               <!-- Page 1 -->
@@ -3244,5 +3251,19 @@ document.addEventListener("DOMContentLoaded", () => {
   <script src="assets/world-atlas-data.js" defer></script>
   <script src="assets/globe.js?v=21" defer></script>
 
+<script>
+(function () {
+  var page = document.getElementById('flip-page');
+  var prev = document.querySelector('[data-nb="prev"]'), next = document.querySelector('[data-nb="next"]');
+  if (!page || !prev || !next) return;
+  prev.onclick = function (e) { e.stopPropagation(); page.classList.remove('is-flipped'); };
+  next.onclick = function (e) { e.stopPropagation(); page.classList.add('is-flipped'); };
+  // The buttons inside the pages flip too, so follow the page rather than the clicks.
+  new MutationObserver(function () {
+    var flipped = page.classList.contains('is-flipped');
+    prev.disabled = !flipped; next.disabled = flipped;
+  }).observe(page, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
