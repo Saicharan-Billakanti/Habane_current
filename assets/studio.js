@@ -9,7 +9,7 @@
     { category: 'ENGINEERING', title: 'GERMAN ENGINEERING DISCIPLINE APPLIED TO A TRAVEL SYSTEM', body: 'What happens when you apply automotive engineering thinking to everyday carry? We found out.', note: 'Precision, packed.', image: '', link: 'blog.html' }
   ];
   var DEFAULT_POLL = { question: 'Which principle should we never compromise on?', options: ['Repairability', 'Material Quality', 'Lifetime Durability', 'Sustainability', 'Simplicity', 'Lightweight'].map(function (l) { return { id: l.toLowerCase().replace(/\s+/g, '-'), label: l }; }) };
-  var DEFAULT_SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https://www.tiktok.com/'], ['LinkedIn', 'https://www.linkedin.com/'], ['YouTube', 'https://www.youtube.com/']].map(function (a) { return { platform: a[0], url: a[1] }; });
+  var DEFAULT_SOCIAL = [['Instagram', 'https://www.instagram.com/habaneway/'], ['Facebook', 'https://www.facebook.com/habaneway'], ['X', 'https://x.com/habaneway'], ['LinkedIn', 'https://www.linkedin.com/company/habane/'], ['YouTube', 'https://www.youtube.com/@habaneway']].map(function (a) { return { platform: a[0], url: a[1] }; });
   var cfg = {};
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
