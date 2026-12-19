@@ -2019,3 +2019,11 @@ h1,h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;l
 .product-card__media,.blog-card__media,.hero-carousel__slide{overflow:hidden}
 .product-card__media img.product-photo,.blog-card__media img{transform:translate3d(0,var(--py,0px),0) scale(1.12);transition:transform .12s linear}
 @media(prefers-reduced-motion:reduce){.product-card__media img.product-photo,.blog-card__media img{transform:none;transition:none}}
+
+/* v164: smaller, slower bulb halo */
+.system-label i::before{inset:-3px;animation-duration:3.2s}
+@keyframes bulb-halo{0%,100%{transform:scale(.85);opacity:.12}50%{transform:scale(1.2);opacity:.38}}
+/* Movement Passport inside the join modal */
+.join-modal__card.join-modal__card--passport{width:min(685px,100%);padding:0;max-height:92vh}
+.join-modal__card--passport iframe{display:block;width:100%;border:0}
+.join-modal__card--passport .join-modal__close{background:rgba(255,255,255,.16);color:#fff;z-index:3}

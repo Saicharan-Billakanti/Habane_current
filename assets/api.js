@@ -47,6 +47,7 @@
   /** Format a price in EUR (e.g. 340 → "€340.00") */
   function formatPrice(amount, currency) {
     currency = currency || 'EUR';
+    if (currency === 'EUR' && window.habaneCurrency) return window.habaneCurrency.format(amount);
     try {
       return new Intl.NumberFormat('de-DE', { style: 'currency', currency: currency }).format(amount);
     } catch (e) {
@@ -86,7 +87,7 @@
 
     var fetchOpts = {
       method: method,
-      headers: { 'Accept': 'application/json' }
+      headers: Object.assign({ 'Accept': 'application/json' }, opts.headers)
     };
     if (opts.body !== undefined) {
       fetchOpts.headers['Content-Type'] = 'application/json';

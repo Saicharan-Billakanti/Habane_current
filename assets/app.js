@@ -174,27 +174,27 @@ let blogPosts=[
   {slug:'art-of-packing-light',tag:'PACKING',date:'12 JUL 2026',readTime:'4 min read',image:'assets/products/p1-olive-skyline-duffel.webp',
     title:'The art of packing light, without leaving anything behind.',
     excerpt:'Three trips, one carry-on. How a tighter packing logic changes the way you move through an airport.',
-    body:['Packing light isnΓÇÖt about owning less ΓÇö itΓÇÖs about knowing exactly what earns its place in the bag. Every object in the HAB├äNE system was designed around that idea: modular compartments, compression points, and a shape that forces a decision at the zipper rather than at the check-in counter.','Start with the base layer: two days of clothing, repeatable and neutral. Add the wildcard ΓÇö one item that only makes sense for this specific trip. Everything else is negotiable.','The result isnΓÇÖt a smaller trip. ItΓÇÖs a faster one ΓÇö through security, across a platform, into a taxi ΓÇö because the bag was never fighting you in the first place.']},
+    body:['Packing light isn’t about owning less — it’s about knowing exactly what earns its place in the bag. Every object in the HABÄNE system was designed around that idea: modular compartments, compression points, and a shape that forces a decision at the zipper rather than at the check-in counter.','Start with the base layer: two days of clothing, repeatable and neutral. Add the wildcard — one item that only makes sense for this specific trip. Everything else is negotiable.','The result isn’t a smaller trip. It’s a faster one — through security, across a platform, into a taxi — because the bag was never fighting you in the first place.']},
   {slug:'inside-the-workshop',tag:'CRAFT',date:'02 JUL 2026',readTime:'5 min read',image:'assets/products/p2-navy-metropolitan-duffel.webp',
     title:'Inside the workshop: what a lifetime zipper actually means.',
-    excerpt:'A close look at the vault-grade hardware and stitching decisions that sit behind every HAB├äNE warranty.',
-    body:['A zipper fails in one of three ways: the teeth, the pull, or the tape itΓÇÖs sewn to. Most warranties only cover one of those. Ours covers all three, because a bag thatΓÇÖs otherwise perfect is useless the moment its zipper gives out on a jet bridge.','Vault-grade hardware means oversized teeth, a reinforced pull with a secondary stitch point, and tape sewn with a box-and-cross pattern rather than a single straight line. It costs more per unit. It also means the zipper is very rarely the reason an object comes back to us.','This is the part of the object nobody photographs. ItΓÇÖs also the part that decides whether it survives ten trips or two hundred.']},
+    excerpt:'A close look at the vault-grade hardware and stitching decisions that sit behind every HABÄNE warranty.',
+    body:['A zipper fails in one of three ways: the teeth, the pull, or the tape it’s sewn to. Most warranties only cover one of those. Ours covers all three, because a bag that’s otherwise perfect is useless the moment its zipper gives out on a jet bridge.','Vault-grade hardware means oversized teeth, a reinforced pull with a secondary stitch point, and tape sewn with a box-and-cross pattern rather than a single straight line. It costs more per unit. It also means the zipper is very rarely the reason an object comes back to us.','This is the part of the object nobody photographs. It’s also the part that decides whether it survives ten trips or two hundred.']},
   {slug:'five-cities-metropolitan',tag:'FIELD NOTES',date:'24 JUN 2026',readTime:'6 min read',image:'assets/products/p2-navy-metropolitan-duffel.webp',
     title:'Five cities that are made for the Metropolitan Duffel.',
-    excerpt:'Cabin-friendly, city-first ΓÇö a short list of departures where this object earns its name.',
-    body:['Some objects are built for a single kind of trip. The Metropolitan was built for the 48-hour city loop: one cabin bag, no checked luggage, a schedule dense enough that you donΓÇÖt want to think about logistics twice.','Tokyo, for the way it rewards a bag that fits in a coin locker. Lisbon, for hills that punish anything with bad straps. Amsterdam, for a city built at bicycle scale. New York, obviously. And Berlin, where the Metropolitan was first sketched, on a napkin, on a train that was eleven minutes late.','None of this is a rule. ItΓÇÖs just where the object has quietly proven itself, trip after trip.']},
+    excerpt:'Cabin-friendly, city-first — a short list of departures where this object earns its name.',
+    body:['Some objects are built for a single kind of trip. The Metropolitan was built for the 48-hour city loop: one cabin bag, no checked luggage, a schedule dense enough that you don’t want to think about logistics twice.','Tokyo, for the way it rewards a bag that fits in a coin locker. Lisbon, for hills that punish anything with bad straps. Amsterdam, for a city built at bicycle scale. New York, obviously. And Berlin, where the Metropolitan was first sketched, on a napkin, on a train that was eleven minutes late.','None of this is a rule. It’s just where the object has quietly proven itself, trip after trip.']},
   {slug:'carry-vs-luggage',tag:'GUIDE',date:'15 JUN 2026',readTime:'4 min read',image:'assets/products/p6-midnight-rolltop.webp',
     title:'Carry or luggage? How to actually decide.',
-    excerpt:'A short framework for choosing between the carry and luggage categories ΓÇö before you fall for the wrong bag.',
-    body:['The honest answer is: itΓÇÖs rarely about capacity. Most people who buy luggage for a 3-day trip end up filling it anyway, because empty space invites more packing, not less.','Ask instead: does this trip involve more than one mode of movement? A carry object ΓÇö duffel, backpack, sling ΓÇö is built for trips where youΓÇÖre walking with the bag more than wheeling it. Luggage is built for the opposite: long transfers, hard floors, one main haul from door to gate.','If youΓÇÖre still unsure, our matcher on the homepage will ask you three questions and get there faster than this article will.']},
+    excerpt:'A short framework for choosing between the carry and luggage categories — before you fall for the wrong bag.',
+    body:['The honest answer is: it’s rarely about capacity. Most people who buy luggage for a 3-day trip end up filling it anyway, because empty space invites more packing, not less.','Ask instead: does this trip involve more than one mode of movement? A carry object — duffel, backpack, sling — is built for trips where you’re walking with the bag more than wheeling it. Luggage is built for the opposite: long transfers, hard floors, one main haul from door to gate.','If you’re still unsure, our matcher on the homepage will ask you three questions and get there faster than this article will.']},
   {slug:'science-of-a-lifetime-zipper',tag:'CRAFT',date:'03 JUN 2026',readTime:'3 min read',image:'assets/products/p3-navy-voyager-duffel.webp',
     title:'Why we test every zipper to 20,000 cycles.',
     excerpt:'The unglamorous engineering behind a claim we make on every single product page.',
-    body:['Twenty thousand cycles is roughly what a well-used travel bag sees over a decade of regular trips. We test to that number before a zipper ever ships on a HAB├äNE object, and we test it under load, not just open-and-close in a vacuum.','ItΓÇÖs a slow, repetitive, unglamorous part of the process. ItΓÇÖs also the reason we can put "lifetime zipper" on a product page without a line of small print underneath it.']},
+    body:['Twenty thousand cycles is roughly what a well-used travel bag sees over a decade of regular trips. We test to that number before a zipper ever ships on a HABÄNE object, and we test it under load, not just open-and-close in a vacuum.','It’s a slow, repetitive, unglamorous part of the process. It’s also the reason we can put "lifetime zipper" on a product page without a line of small print underneath it.']},
   {slug:'airport-to-boarding-in-8-minutes',tag:'FIELD NOTES',date:'21 MAY 2026',readTime:'5 min read',image:'assets/products/p4-smart-duffel-ivory.webp',
     title:'Field notes: airport to boarding gate in eight minutes.',
     excerpt:'What actually changes when your carry-on is built around the security line instead of around you.',
-    body:['Eight minutes, door of the taxi to seated at the gate, security included. It only works with a specific kind of preparation: laptop sleeve that opens flat without unpacking anything else, no loose cables, one liquids pouch you can see through without opening.','The SMART DuffelΓÇÖs check-in panel and dedicated laptop compartment exist because of exactly this kind of trip ΓÇö the one where youΓÇÖre not touring, youΓÇÖre moving, and every extra motion at the tray table costs you time you donΓÇÖt have.','ItΓÇÖs a small, specific kind of design problem. Most luggage ignores it entirely.']}
+    body:['Eight minutes, door of the taxi to seated at the gate, security included. It only works with a specific kind of preparation: laptop sleeve that opens flat without unpacking anything else, no loose cables, one liquids pouch you can see through without opening.','The SMART Duffel’s check-in panel and dedicated laptop compartment exist because of exactly this kind of trip — the one where you’re not touring, you’re moving, and every extra motion at the tray table costs you time you don’t have.','It’s a small, specific kind of design problem. Most luggage ignores it entirely.']}
 ];
 // Journal content is now served from the database (GET /api/v1/journal) —
 // blogPosts above only acts as an instant-paint fallback shown before that
@@ -221,10 +221,10 @@ function renderBlogGrid(filter){
   grid.innerHTML=list.map(p=>`<article class="blog-card">
     <a class="blog-card__media" href="blog-post.html?slug=${p.slug}"><span class="blog-card__tag">${p.tag}</span><img src="${p.image}" alt="${p.title}" loading="lazy"></a>
     <div class="blog-card__body">
-      <span class="blog-card__meta">${p.date} ┬╖ ${p.readTime}</span>
+      <span class="blog-card__meta">${p.date} · ${p.readTime}</span>
       <h3><a href="blog-post.html?slug=${p.slug}">${p.title}</a></h3>
       <p>${p.excerpt}</p>
-      <a class="blog-card__link" href="blog-post.html?slug=${p.slug}">Read the story <span>ΓåÆ</span></a>
+      <a class="blog-card__link" href="blog-post.html?slug=${p.slug}">Read the story <span>→</span></a>
     </div>
   </article>`).join('');
 }
@@ -247,19 +247,19 @@ if($('[data-blog-grid]')){
 }
 function renderBlogPost(post, others){
   $('[data-blog-post-tag]').textContent=post.tag;
-  $('[data-blog-post-date]').textContent=`${post.date} ┬╖ ${post.readTime}`;
+  $('[data-blog-post-date]').textContent=`${post.date} · ${post.readTime}`;
   $('[data-blog-post-title]').textContent=post.title;
   $('[data-blog-post-image]').src=post.image;
   $('[data-blog-post-image]').alt=post.title;
   $('[data-blog-post-body]').innerHTML=post.body.map(para=>`<p>${para}</p>`).join('');
-  document.title=`${post.title} ΓÇö HAB├äNE Journal`;
+  document.title=`${post.title} — HABÄNE Journal`;
   const moreEl=$('[data-blog-post-more]');
   if(moreEl) moreEl.innerHTML=others.map(p=>`<article class="blog-card">
     <a class="blog-card__media" href="blog-post.html?slug=${p.slug}"><span class="blog-card__tag">${p.tag}</span><img src="${p.image}" alt="${p.title}" loading="lazy"></a>
     <div class="blog-card__body">
-      <span class="blog-card__meta">${p.date} ┬╖ ${p.readTime}</span>
+      <span class="blog-card__meta">${p.date} · ${p.readTime}</span>
       <h3><a href="blog-post.html?slug=${p.slug}">${p.title}</a></h3>
-      <a class="blog-card__link" href="blog-post.html?slug=${p.slug}">Read the story <span>ΓåÆ</span></a>
+      <a class="blog-card__link" href="blog-post.html?slug=${p.slug}">Read the story <span>→</span></a>
     </div>
   </article>`).join('');
 }
@@ -282,7 +282,7 @@ function createProductCards(){
   const list=Object.values(products).slice(0,limit);
   const total=list.length;
   grid.innerHTML=list.map((p,index)=>`<article class="product-card" data-category="${p.category}" data-product-card="${p.id}">
-    <div class="product-card__media">${p.badge?`<span class="product-badge">${p.badge}</span>`:''}<button class="product-favourite" type="button" aria-label="Save ${p.name}">ΓÖí</button>${productPhoto(p,null,p.cardImage)}<div class="product-code"><span>${p.code}</span><span>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span></div></div>
+    <div class="product-card__media">${p.badge?`<span class="product-badge">${p.badge}</span>`:''}<button class="product-favourite" type="button" aria-label="Save ${p.name}">♡</button>${productPhoto(p,null,p.cardImage)}<div class="product-code"><span>${p.code}</span><span>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span></div></div>
     <div class="product-card__body"><div><h3>${p.name}</h3><p>${p.subtitle}</p></div><strong>${money(p.price)}</strong></div>
     <div class="product-card__actions"><button type="button" data-experience="${p.id}">Experience object</button><button type="button" data-card-add="${p.id}" aria-label="Add ${p.name} to bag">+</button></div>
   </article>`).join('');
@@ -292,7 +292,7 @@ function createProductCards(){
 function bindDynamicButtons(){
   $$('[data-experience]').forEach(btn=>btn.onclick=()=>location.href=`product.html?id=${btn.dataset.experience}`);
   $$('[data-card-add]').forEach(btn=>btn.onclick=()=>addToCart(btn.dataset.cardAdd));
-  $$('.product-favourite').forEach(btn=>btn.onclick=()=>{btn.classList.toggle('is-saved');btn.textContent=btn.classList.contains('is-saved')?'ΓÖÑ':'ΓÖí';toast(btn.classList.contains('is-saved')?'Saved to your movement list':'Removed from movement list')});
+  $$('.product-favourite').forEach(btn=>btn.onclick=()=>{btn.classList.toggle('is-saved');btn.textContent=btn.classList.contains('is-saved')?'♥':'♡';toast(btn.classList.contains('is-saved')?'Saved to your movement list':'Removed from movement list')});
   $$('[data-product-card] .product-card__media').forEach(media=>{
     const card=media.closest('[data-product-card]');
     media.onclick=e=>{if(e.target.closest('.product-favourite'))return;location.href=`product.html?id=${card.dataset.productCard}`};
@@ -392,7 +392,7 @@ function openProduct(id){
   state.pdpQty=1;
   const qtyValue=$('[data-qty-value]'); if(qtyValue) qtyValue.textContent=state.pdpQty;
   $('[data-dialog-price]').textContent=money(p.price);
-  document.title=`${p.name} ΓÇö HAB├äNE`;
+  document.title=`${p.name} — HABÄNE`;
   const swatches=$('[data-product-swatches]');
   if(swatches) swatches.innerHTML=p.colors.map((c,i)=>`<button type="button" class="${i===0?'is-active':''}" style="background:${c.hex}" aria-label="${c.name}"></button>`).join('');
   const shape=$('[data-product-shape]'); shape.src=p.image; shape.alt=p.name;
@@ -513,7 +513,7 @@ function renderPackItems(items, meta){
 function updateCapacity(){
   const list=state.activePackItems||[]; const count=state.packSelected.size; const usage=Math.min(100,Math.round((count/Math.max(4,list.length))*100));
   $('[data-pack-used]').textContent=usage; $('[data-capacity-fill]').style.width=`${usage}%`;
-  $('[data-capacity-message]').textContent=usage<45?'Room remains for the unexpected.':usage<80?'Balanced for this object.':'Near capacityΓÇöconsider a larger object or remove one layer.';
+  $('[data-capacity-message]').textContent=usage<45?'Room remains for the unexpected.':usage<80?'Balanced for this object.':'Near capacity—consider a larger object or remove one layer.';
 }
 function renderPlaylist(){
   const p=products[state.activeProduct], list=p.playlists[state.playlistMood];
@@ -589,7 +589,7 @@ function updateCompare(){
   if(!state.compare.length){wrap.innerHTML='<div class="compare-empty"><h3>No objects selected.</h3><p>Add up to three objects from any product experience.</p></div>';return}
   const rows=['Price','Material','Capacity','Weight','Warranty'];
   const selected=state.compare.map(id=>products[id]);
-  wrap.innerHTML=`<div class="compare-table" style="--compare-count:${selected.length}"><div class="label">Object</div>${selected.map(p=>`<div class="compare-product"><h3>${p.name}</h3><button data-compare-remove="${p.id}">Remove</button></div>`).join('')}${rows.map((label,row)=>`<div class="label">${label}</div>${selected.map(p=>`<div>${row===0?money(p.price):(p.specs.find(s=>s[0]===label)||['','ΓÇö'])[1]}</div>`).join('')}`).join('')}</div>`;
+  wrap.innerHTML=`<div class="compare-table" style="--compare-count:${selected.length}"><div class="label">Object</div>${selected.map(p=>`<div class="compare-product"><h3>${p.name}</h3><button data-compare-remove="${p.id}">Remove</button></div>`).join('')}${rows.map((label,row)=>`<div class="label">${label}</div>${selected.map(p=>`<div>${row===0?money(p.price):(p.specs.find(s=>s[0]===label)||['','—'])[1]}</div>`).join('')}`).join('')}</div>`;
   $$('[data-compare-remove]',wrap).forEach(b=>b.onclick=()=>{state.compare=state.compare.filter(id=>id!==b.dataset.compareRemove);updateCompare()});
 }
 
@@ -602,7 +602,7 @@ function renderSearchResults(list){$('[data-search-results]').innerHTML=list.sli
 function syncSoundArt(){
   const art=$('[data-sound-art]');if(art) art.classList.toggle('is-playing',state.audio.playing);
   const btn=$('[data-playlist-play]');if(btn) btn.classList.toggle('is-playing',state.audio.playing);
-  const toggle=$('[data-audio-toggle]');if(toggle) toggle.textContent=state.audio.playing?'Γàí':'Γû╢';
+  const toggle=$('[data-audio-toggle]');if(toggle) toggle.textContent=state.audio.playing?'Ⅱ':'▶';
   const playIcon=$('#spotify-play-icon');if(playIcon) playIcon.style.display=state.audio.playing?'none':'block';
   const pauseIcon=$('#spotify-pause-icon');if(pauseIcon) pauseIcon.style.display=state.audio.playing?'block':'none';
 }
@@ -1393,7 +1393,7 @@ document.addEventListener('click',e=>{
       </div>
       <div class="cookie-consent__actions">
         <button type="button" class="cookie-consent__btn cookie-consent__btn--primary" data-cookie-action="confirm-settings">Confirm my choices</button>
-        <button type="button" class="cookie-consent__btn cookie-consent__btn--text" data-cookie-action="back">ΓåÉ Back</button>
+        <button type="button" class="cookie-consent__btn cookie-consent__btn--text" data-cookie-action="back">← Back</button>
       </div>
     </div>
   `;
@@ -1605,12 +1605,13 @@ if($$('[data-region]').length){
   function setRegion(code,loc,applyFx){
     const cleanCode=(code||'DE').toUpperCase().replace(/[^A-Z]/g,'').slice(0,2)||'DE';
     window.__habaneCountry=cleanCode;
+    if(applyFx&&window.habaneCurrency) window.habaneCurrency.setCountry(cleanCode);
     try{ regionName=new Intl.DisplayNames([loc||'en'],{type:'region'}).of(cleanCode)||cleanCode; }catch(e){ regionName=cleanCode; }
     const flagSrc=`https://flagcdn.com/w40/${cleanCode.toLowerCase()}.png`;
     regionBtns.forEach(btn=>{
       const img=btn.querySelector('img');
       if(img){ img.src=flagSrc; img.alt=regionName; }
-      else{ btn.innerHTML=`<img src="${flagSrc}" alt="${regionName}" width="20" height="15" style="border-radius:2px;object-fit:cover;display:block" onerror="this.onerror=null;this.style.display='none';this.parentElement.textContent='≡ƒîì';" />`; }
+      else{ btn.innerHTML=`<img src="${flagSrc}" alt="${regionName}" width="20" height="15" style="border-radius:2px;object-fit:cover;display:block" onerror="this.onerror=null;this.style.display='none';this.parentElement.textContent='🌍';" />`; }
       btn.setAttribute('aria-label',`Shipping region: ${regionName}`);
     });
     $$('[data-menu-region]').forEach(el=>el.textContent=regionName);
@@ -1682,7 +1683,7 @@ if($$('[data-region]').length){
 }
 if($('[data-prebook]')){
   if($('[data-product-name]')) $('[data-prebook]').onclick=()=>{addToCart(state.activeProduct);openCheckout()};
-  else $('[data-prebook]').onclick=()=>toast('Pre-booking opens soon ΓÇö join the movement to get notified.');
+  else $('[data-prebook]').onclick=()=>toast('Pre-booking opens soon — join the movement to get notified.');
 }
 
 // The 3 slides in the HTML (and heroSlidesData below) are the no-JS/instant
@@ -1924,7 +1925,7 @@ if($('[data-hero-carousel]')){
   }).catch(startDefaultHero);
 }
 
-// --- Smooth scroll (Lenis ΓÇö the same engine veonn.framer.website runs) ---
+// --- Smooth scroll (Lenis — the same engine veonn.framer.website runs) ---
 // Native-scroll-based (calls window.scrollTo under the hood), so
 // position:sticky, anchor links and the IntersectionObserver reveal below
 // all keep working untouched. Off for touch (native momentum is already
@@ -1955,9 +1956,9 @@ function ensureCheckoutModal(){
     <div class="checkout-modal" data-checkout-modal aria-hidden="true">
       <div class="checkout-modal__scrim" data-checkout-close></div>
       <div class="checkout-modal__card" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Guest checkout">
-        <button type="button" class="checkout-modal__close" data-checkout-close aria-label="Close checkout">├ù</button>
+        <button type="button" class="checkout-modal__close" data-checkout-close aria-label="Close checkout">×</button>
         <div data-checkout-step="form">
-          <p class="checkout-modal__eyebrow">GUEST CHECKOUT ┬╖ NO ACCOUNT NEEDED</p>
+          <p class="checkout-modal__eyebrow">GUEST CHECKOUT · NO ACCOUNT NEEDED</p>
           <h3>Complete your order</h3>
           <div class="checkout-modal__summary" data-checkout-summary></div>
           <form data-checkout-form>
@@ -2002,13 +2003,13 @@ function openCheckout(){
   const subtotal=state.cart.reduce((a,b)=>a+products[b.id].price*b.qty,0);
   const summary=$('[data-checkout-summary]',modal), submit=$('[data-checkout-submit]',modal);
   if(!state.cart.length){
-    summary.innerHTML='<p class="checkout-modal__empty">Your bag is empty ΓÇö add an object before checking out.</p>';
+    summary.innerHTML='<p class="checkout-modal__empty">Your bag is empty — add an object before checking out.</p>';
     submit.disabled=true;
   } else {
-    summary.innerHTML=state.cart.map(i=>`<div class="checkout-modal__line"><span>${products[i.id].name} ├ù ${i.qty}</span><b>${money(products[i.id].price*i.qty)}</b></div>`).join('');
+    summary.innerHTML=state.cart.map(i=>`<div class="checkout-modal__line"><span>${products[i.id].name} × ${i.qty}</span><b>${money(products[i.id].price*i.qty)}</b></div>`).join('');
     submit.disabled=false;
   }
-  $('[data-checkout-total]',modal).textContent=`ΓÇö ${money(subtotal)}`;
+  $('[data-checkout-total]',modal).textContent=`— ${money(subtotal)}`;
   modal.querySelector('[data-checkout-step="form"]').hidden=false;
   modal.querySelector('[data-checkout-step="success"]').hidden=true;
   closeDrawer();
@@ -2088,7 +2089,7 @@ function closeCheckout(){
             <svg class="origin-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 6L22 4L26 5L28 8L26 11L30 13L32 17L30 21L34 25L32 29L28 32L26 36L22 35L19 32L15 34L12 30L14 26L10 24L8 20L11 16L9 12L13 9L15 11L18 6Z"/></svg>
             <div class="origin-badge__text">
               <strong>GERMANY</strong>
-              <small>HAB├äNE Studio</small>
+              <small>HABÄNE Studio</small>
             </div>
           </div>
         </div>
@@ -2148,7 +2149,7 @@ function closeCheckout(){
             <svg class="origin-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 6L22 4L26 5L28 8L26 11L30 13L32 17L30 21L34 25L32 29L28 32L26 36L22 35L19 32L15 34L12 30L14 26L10 24L8 20L11 16L9 12L13 9L15 11L18 6Z"/></svg>
             <div class="origin-badge__text">
               <strong>GERMANY</strong>
-              <small>HAB├äNE Studio</small>
+              <small>HABÄNE Studio</small>
             </div>
           </div>
         </div>
@@ -2166,11 +2167,11 @@ function ensureCategoryMenu(){
   if($('[data-category-menu]')) return $('[data-category-menu]');
   document.body.insertAdjacentHTML('beforeend',`
     <div class="category-menu" data-category-menu aria-hidden="true">
-      <a href="shop.html?category=luggage" class="category-menu__link" data-nav-category>Luggage <i>ΓåÆ</i></a>
-      <a href="shop.html?category=carry" class="category-menu__link" data-nav-category>Carry <i>ΓåÆ</i></a>
-      <a href="shop.html?category=system" class="category-menu__link" data-nav-category>System <i>ΓåÆ</i></a>
-      <a href="shop.html?category=accessory" class="category-menu__link" data-nav-category>Accessories <i>ΓåÆ</i></a>
-      <button type="button" class="category-menu__join" data-join-open>Join community <span>ΓåÆ</span></button>
+      <a href="shop.html?category=luggage" class="category-menu__link" data-nav-category>Luggage <i>→</i></a>
+      <a href="shop.html?category=carry" class="category-menu__link" data-nav-category>Carry <i>→</i></a>
+      <a href="shop.html?category=system" class="category-menu__link" data-nav-category>System <i>→</i></a>
+      <a href="shop.html?category=accessory" class="category-menu__link" data-nav-category>Accessories <i>→</i></a>
+      <button type="button" class="category-menu__join" data-join-open>Join community <span>→</span></button>
     </div>`);
   return $('[data-category-menu]');
 }
@@ -2227,103 +2228,23 @@ window.addEventListener('resize',()=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCategoryMenu(); });
 
-// --- Join community + downloadable membership passport ---
-function renderPassport(canvas,{name,email,country}){
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height;
-  ctx.clearRect(0,0,W,H);
-  const grad=ctx.createLinearGradient(0,0,W,H);
-  grad.addColorStop(0,'#0A0F5A');
-  grad.addColorStop(1,'#060935');
-  ctx.fillStyle=grad;
-  ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(255,255,255,.25)';
-  ctx.lineWidth=2;
-  ctx.strokeRect(16,16,W-32,H-32);
-  ctx.fillStyle='#36D8FF';
-  ctx.font='700 22px Arial';
-  ctx.fillText('HAB├äNE', 48, 66);
-  ctx.fillStyle='rgba(255,255,255,.55)';
-  ctx.font='400 12px Arial';
-  ctx.fillText('MOVEMENT PASSPORT', 48, 88);
-  ctx.strokeStyle='rgba(255,255,255,.18)';
-  ctx.beginPath();ctx.moveTo(48,110);ctx.lineTo(W-48,110);ctx.stroke();
-  const memberId='HB-'+Math.random().toString(36).slice(2,8).toUpperCase();
-  const issueDate=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-  function field(label,value,y){
-    ctx.fillStyle='rgba(255,255,255,.45)';
-    ctx.font='700 10px Arial';
-    ctx.fillText(label.toUpperCase(), 48, y);
-    ctx.fillStyle='#fff';
-    ctx.font='600 22px Arial';
-    ctx.fillText(value||'ΓÇö', 48, y+28);
-  }
-  field('Member name', name, 165);
-  field('Member ID', memberId, 235);
-  field('Country', country, 305);
-  field('Issued', issueDate, 375);
-  ctx.fillStyle='rgba(255,255,255,.4)';
-  ctx.font='400 11px Arial';
-  ctx.fillText(email||'', 48, H-40);
-  ctx.textAlign='right';
-  ctx.fillText('habane.de', W-48, H-40);
-  ctx.textAlign='left';
-}
+// --- Join community: the HABÄNE Movement Passport page, shown in a modal ---
 function ensureJoinModal(){
   if($('[data-join-modal]')) return;
   document.body.insertAdjacentHTML('beforeend',`
     <div class="join-modal" data-join-modal aria-hidden="true">
       <div class="join-modal__scrim" data-join-close></div>
-      <div class="join-modal__card" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Join the HAB├äNE community">
-        <button type="button" class="join-modal__close" data-join-close aria-label="Close">├ù</button>
-        <div data-join-panel="form">
-          <p class="join-modal__eyebrow">HAB├äNE COMMUNITY</p>
-          <h3>Join the movement</h3>
-          <form data-join-form>
-            <label>Full name<input type="text" name="name" required /></label>
-            <label>Email<input type="email" name="email" required /></label>
-            <label>Country<input type="text" name="country" required /></label>
-            <button type="submit" class="button button--primary join-modal__submit">Generate my passport</button>
-          </form>
-        </div>
-        <div data-join-panel="passport" class="is-hidden">
-          <p class="join-modal__eyebrow">WELCOME TO HAB├äNE</p>
-          <h3>Your passport is ready</h3>
-          <canvas data-passport-canvas width="900" height="560"></canvas>
-          <div class="join-modal__passport-actions">
-            <button type="button" class="button button--primary join-modal__submit" data-passport-download>Download passport</button>
-            <button type="button" class="login-modal__guest" data-join-done>Done <span>Γåù</span></button>
-          </div>
-        </div>
+      <div class="join-modal__card join-modal__card--passport" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Join the HABÄNE community">
+        <button type="button" class="join-modal__close" data-join-close aria-label="Close">×</button>
+        <iframe src="/HABANE-Movement-Passport.html" title="HABÄNE Movement Passport" width="685" height="900"></iframe>
       </div>
     </div>`);
-  const modal=$('[data-join-modal]');
-  $$('[data-join-close]',modal).forEach(el=>el.onclick=closeJoin);
-  $('[data-join-form]',modal).addEventListener('submit',e=>{
-    e.preventDefault();
-    const data=new FormData(e.target);
-    const details={name:(data.get('name')||'').trim(),email:(data.get('email')||'').trim(),country:(data.get('country')||'').trim()};
-    renderPassport($('[data-passport-canvas]',modal),details);
-    $('[data-join-panel="form"]',modal).classList.add('is-hidden');
-    $('[data-join-panel="passport"]',modal).classList.remove('is-hidden');
-  });
-  $('[data-passport-download]',modal).onclick=()=>{
-    const canvas=$('[data-passport-canvas]',modal);
-    const link=document.createElement('a');
-    link.download='habane-passport.png';
-    link.href=canvas.toDataURL('image/png');
-    link.click();
-    toast('Passport downloaded');
-  };
-  $('[data-join-done]',modal).onclick=closeJoin;
+  $$('[data-join-close]',$('[data-join-modal]')).forEach(el=>el.onclick=closeJoin);
 }
 function openJoin(){
   ensureJoinModal();
   closeCategoryMenu();
   const modal=$('[data-join-modal]');
-  $('[data-join-panel="form"]',modal).classList.remove('is-hidden');
-  $('[data-join-panel="passport"]',modal).classList.add('is-hidden');
-  $('[data-join-form]',modal).reset();
   modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false'); lock(true);
 }
 function closeJoin(){
