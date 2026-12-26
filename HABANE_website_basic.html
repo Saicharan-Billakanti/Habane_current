@@ -572,19 +572,6 @@ html { scroll-behavior: auto; }
 .team__intro { grid-column: 2; margin-bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
 .team__title { margin: 0; font: 850 clamp(44px,5.5vw,88px)/.85 "Arial Narrow","Helvetica Neue",Arial,sans-serif; letter-spacing: -.065em; text-transform: uppercase; }
 .team__grid { grid-column: 2; display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.team-card { background: var(--arctic); display: flex; flex-direction: column; transition: background .25s; }
-.team-card:hover { background: var(--paper); }
-.team-card__photo { aspect-ratio: 3/4; background: var(--paper); position: relative; overflow: hidden; }
-.team-card__photo-inner { position: absolute; inset: 0; display: grid; place-items: center; }
-.team-card__photo-inner svg { opacity: .12; }
-.team-card__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--arctic)); }
-.team-card:hover .team-card__photo::after { background: linear-gradient(transparent 55%, var(--paper)); }
-.team-card__body { padding: 24px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
-.team-card__name { margin: 0 0 6px; font: 760 18px/1 "Arial Narrow","Helvetica Neue",Arial,sans-serif; letter-spacing: -.02em; text-transform: uppercase; }
-.team-card__role { font: 600 8px/1 ui-monospace,monospace; letter-spacing: .14em; text-transform: uppercase; color: rgba(10,15,90,.42); margin-bottom: 18px; }
-.team-card__bio { font-size: 13px; line-height: 1.52; color: rgba(10,15,90,.62); margin: 0; flex: 1; }
-.team-card__linkedin { margin-top: 20px; font: 700 9px/1 ui-monospace,monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .4; transition: opacity .2s; }
-.team-card__linkedin:hover { opacity: 1; }
 @media (max-width:980px) {
 .team__grid { grid-template-columns: repeat(2,1fr); }
 }
@@ -639,6 +626,9 @@ html { scroll-behavior: auto; }
 .reels__track { display: flex; gap: 20px; padding: 0 var(--gutter) 20px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .reels__track::-webkit-scrollbar { display: none; }
 .reel-card { flex: 0 0 clamp(260px,28vw,360px); scroll-snap-align: start; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; transition: transform .3s var(--ease), background .3s; }
+.reel-card { color: inherit; text-decoration: none; }
+.reel-card__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-card:focus-visible { outline: 2px solid var(--aurora); outline-offset: 4px; }
 .reel-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.09); }
 .reel-card__screen { aspect-ratio: 9/16; position: relative; overflow: hidden; display: grid; place-items: center; }
 .reel-card__screen-bg { position: absolute; inset: 0; background: rgba(255,255,255,.04); }
@@ -659,8 +649,8 @@ html { scroll-behavior: auto; }
 .newsletter__submit { min-height: 52px; padding: 0 24px; border: 0; border-left: 1px solid var(--line); background: var(--midnight); color: var(--arctic); font: 600 9px/1 ui-monospace,monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s; white-space: nowrap; }
 .newsletter__submit:hover { background: var(--aurora); color: var(--midnight); }
 .newsletter__note { font: 500 9px/1.4 ui-monospace,monospace; letter-spacing: .08em; opacity: .4; }
-.newsletter__socials { display: flex; gap: 16px; margin-top: 32px; }
-.newsletter__social { font: 600 9px/1 ui-monospace,monospace; letter-spacing: .12em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--line); transition: background .2s,border-color .2s; }
+.newsletter__socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.newsletter__social { white-space: nowrap; font: 600 9px/1 ui-monospace,monospace; letter-spacing: .12em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--line); transition: background .2s,border-color .2s; }
 .newsletter__social:hover { background: var(--midnight); color: var(--arctic); border-color: var(--midnight); }
 @media (max-width:980px) {
 .newsletter__inner { grid-template-columns: 1fr; }
@@ -721,31 +711,26 @@ html { scroll-behavior: auto; }
 .team-accent-line { width: 40px; height: 2px; background: var(--aurora); margin-bottom: 32px; }
 .team-mission { font-size: 13px; line-height: 1.6; color: var(--aurora); font-family: ui-monospace, monospace; margin-bottom: auto; }
 .team-coords { font-size: 10px; letter-spacing: .1em; color: rgba(255,255,255,.3); margin-top: 100px; }
-.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
+.team-card__photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,.05); }
 .team-card { border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; background: rgba(255,255,255,.02); transition: transform 0.4s ease; }
 .team-card:hover { transform: translateY(-8px); background: rgba(255,255,255,.04); }
 .team-card__num { font-size: 14px; color: var(--aurora); padding: 16px 20px; }
-.team-card__img { height: 240px; background-color: #1a1a24; background-size: cover; background-position: center; filter: grayscale(100%) contrast(1.1); border-bottom: 1px solid rgba(255,255,255,.05); }
-.team-card__img.img-1 { background: linear-gradient(180deg, #1f2235, #0f111c); }
-.team-card__img.img-2 { background: linear-gradient(180deg, #1a1c2d, #0d0f19); }
-.team-card__img.img-3 { background: linear-gradient(180deg, #1c1e2f, #0e101a); }
-.team-card__img.img-4 { background: linear-gradient(180deg, #181a29, #0c0d16); }
 .team-card__body { padding: 24px 20px; display: flex; flex-direction: column; flex: 1; }
 .team-card__name { font: 760 14px/1 "Arial Narrow", Arial, sans-serif; text-transform: uppercase; margin: 0 0 8px; letter-spacing: .05em; color: white; }
 .team-card__role { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin: 0 0 24px; }
-.team-card__line { width: 100%; height: 1px; background: rgba(255,255,255,.1); margin-bottom: 24px; }
-.team-card__desc { font-size: 11px; line-height: 1.5; color: rgba(255,255,255,.5); margin: 0 0 32px; flex: 1; font-family: ui-monospace, monospace; }
-.team-card__in { font-weight: 700; font-size: 14px; color: white; text-decoration: none; align-self: flex-start; opacity: 0.8; transition: opacity 0.3s; }
+.team-card__line { width: 100%; height: 1px; background: rgba(255,255,255,.1); margin-bottom: 20px; }
+.team-card__in:focus-visible { outline: 2px solid var(--aurora); outline-offset: 4px; }
+.team-card__in { font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: white; text-decoration: none; align-self: flex-start; opacity: 0.8; transition: opacity 0.3s; }
 .team-card__in:hover { opacity: 1; }
 @media (max-width: 1100px) {
 .team-content { grid-template-columns: 1fr; }
 .team-coords { margin-top: 40px; margin-bottom: 40px; }
 }
-@media (max-width: 900px) {
-.team-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 700px) {
+.team-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 500px) {
-.team-grid { grid-template-columns: 1fr; }
 .team-redesign { padding: 40px 20px 80px; }
 }
 .voice-redesign { padding: 80px 80px 140px; background-color: #fafbfc; color: var(--midnight); font-family: ui-sans-serif, system-ui, sans-serif; }
@@ -1865,49 +1850,23 @@ html { scroll-behavior: auto; }
           <div class="team-grid">
             <div class="team-card">
               <div class="team-card__num">01</div>
-              <div class="team-card__img img-1"></div>
+              <img class="team-card__photo" src="assets/team/abhishek-arora.webp" alt="ABHISHEK ARORA" width="2120" height="1194" loading="lazy" style="object-position:56% center" />
               <div class="team-card__body">
                 <h3 class="team-card__name">ABHISHEK ARORA</h3>
                 <p class="team-card__role">FOUNDER & CEO</p>
                 <div class="team-card__line"></div>
-                <p class="team-card__desc">Industrial design graduate from TH OWL, Lemgo. Obsessed with the intersection of precision engineering and cultural movement.</p>
-                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-card__in">in</a>
+                <a href="https://www.linkedin.com/in/abhishekaroragermany/" target="_blank" rel="noopener noreferrer" class="team-card__in" aria-label="ABHISHEK ARORA on LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            
+
             <div class="team-card">
               <div class="team-card__num">02</div>
-              <div class="team-card__img img-2"></div>
+              <img class="team-card__photo" src="assets/team/julian-tigranjan.webp" alt="JULIAN TIGRANJAN" width="2120" height="1194" loading="lazy" style="object-position:42% center" />
               <div class="team-card__body">
-                <h3 class="team-card__name">DESIGN HEAD</h3>
-                <p class="team-card__role">HEAD OF PRODUCT DESIGN</p>
+                <h3 class="team-card__name">JULIAN TIGRANJAN</h3>
+                <p class="team-card__role">IT LEAD</p>
                 <div class="team-card__line"></div>
-                <p class="team-card__desc">Former automotive design consultant. Believes that great objects are never finished — only iterated.</p>
-                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-card__in">in</a>
-              </div>
-            </div>
-
-            <div class="team-card">
-              <div class="team-card__num">03</div>
-              <div class="team-card__img img-3"></div>
-              <div class="team-card__body">
-                <h3 class="team-card__name">ENGINEERING LEAD</h3>
-                <p class="team-card__role">HEAD OF ENGINEERING</p>
-                <div class="team-card__line"></div>
-                <p class="team-card__desc">Materials science background. Specialises in building things that last — and can be fixed when they don't.</p>
-                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-card__in">in</a>
-              </div>
-            </div>
-
-            <div class="team-card">
-              <div class="team-card__num">04</div>
-              <div class="team-card__img img-4"></div>
-              <div class="team-card__body">
-                <h3 class="team-card__name">GROWTH STRATEGIST</h3>
-                <p class="team-card__role">HEAD OF BRAND & GROWTH</p>
-                <div class="team-card__line"></div>
-                <p class="team-card__desc">Community builder and brand architect. Translates obsessive product thinking into movements people want to join.</p>
-                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="team-card__in">in</a>
+                <a href="https://www.linkedin.com/in/julian-tigranjan-2014372a6/" target="_blank" rel="noopener noreferrer" class="team-card__in" aria-label="JULIAN TIGRANJAN on LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
@@ -2205,27 +2164,19 @@ html { scroll-behavior: auto; }
         </div>
         
         <div class="reels-carousel-container">
-          <div class="reels__track" role="list" aria-label="Social media reels">
-            <div class="reel-card" role="listitem">
-              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habane</span><div class="reel-card__play">▶</div></div>
-              <div class="reel-card__info"><p class="reel-card__platform-name">Instagram</p><p class="reel-card__caption">The X1 in motion — Berlin transit test.</p></div>
-            </div>
-            <div class="reel-card" role="listitem">
-              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">HABÄNE</span><div class="reel-card__play">▶</div></div>
-              <div class="reel-card__info"><p class="reel-card__platform-name">YouTube</p><p class="reel-card__caption">Behind the design: M1 power module explained.</p></div>
-            </div>
-            <div class="reel-card" role="listitem">
-              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habane</span><div class="reel-card__play">▶</div></div>
-              <div class="reel-card__info"><p class="reel-card__platform-name">TikTok</p><p class="reel-card__caption">Repairability challenge — can you fix it in 60s?</p></div>
-            </div>
-            <div class="reel-card" role="listitem">
-              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">HABÄNE</span><div class="reel-card__play">▶</div></div>
-              <div class="reel-card__info"><p class="reel-card__platform-name">LinkedIn</p><p class="reel-card__caption">Why we started HABÄNE at a German design school.</p></div>
-            </div>
-            <div class="reel-card" role="listitem">
-              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habane</span><div class="reel-card__play">▶</div></div>
-              <div class="reel-card__info"><p class="reel-card__platform-name">Instagram</p><p class="reel-card__caption">Packing the P1 Backpack for a 3-day trip.</p></div>
-            </div>
+          <div class="reels__track" role="list" aria-label="Instagram Reels from @habaneway">
+            <a class="reel-card" role="listitem" href="https://www.instagram.com/habaneway/reel/DUXk6f6ghmv/" target="_blank" rel="noopener noreferrer" aria-label="Watch this Instagram Reel (opens in a new tab)">
+              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habaneway</span><div class="reel-card__play">▶</div></div>
+              <div class="reel-card__info"><p class="reel-card__platform-name">Instagram Reel</p><p class="reel-card__caption">Watch on Instagram</p></div>
+            </a>
+            <a class="reel-card" role="listitem" href="https://www.instagram.com/habaneway/reel/DR97SLeAt3M/" target="_blank" rel="noopener noreferrer" aria-label="Watch this Instagram Reel (opens in a new tab)">
+              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habaneway</span><div class="reel-card__play">▶</div></div>
+              <div class="reel-card__info"><p class="reel-card__platform-name">Instagram Reel</p><p class="reel-card__caption">Watch on Instagram</p></div>
+            </a>
+            <a class="reel-card" role="listitem" href="https://www.instagram.com/habaneway/reel/DRh9d0pgqga/" target="_blank" rel="noopener noreferrer" aria-label="Watch this Instagram Reel (opens in a new tab)">
+              <div class="reel-card__screen"><div class="reel-card__screen-bg"></div><span class="reel-card__platform">@habaneway</span><div class="reel-card__play">▶</div></div>
+              <div class="reel-card__info"><p class="reel-card__platform-name">Instagram Reel</p><p class="reel-card__caption">Watch on Instagram</p></div>
+            </a>
           </div>
         </div>
 
@@ -3208,7 +3159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <script>window.HABANE_CONFIG = { baseUrl: "https://habane-backend.my3-digital-in.workers.dev", imageBaseUrl: "https://ocssuiuxxdybrjnguoop.supabase.co/storage/v1/object/public/product-images", supabaseUrl: "https://ocssuiuxxdybrjnguoop.supabase.co", supabaseAnonKey: "sb_publishable_aiNrhOGAPThDrf6PsEbGHg_lQ1_2N6R" };</script>
   <script src="assets/currency.js?v=3"></script>
-  <script src="assets/donate.js?v=1"></script>
+  <script src="assets/donate.js?v=2"></script>
   <script src="assets/d3-array.min.js" defer></script>
   <script src="assets/d3-geo.min.js" defer></script>
   <script src="assets/topojson-client.min.js" defer></script>
@@ -3300,6 +3251,28 @@ document.addEventListener("DOMContentLoaded", () => {
       sound.play().catch(function () {});
     });
   });
+})();
+</script>
+<script>
+// Live Reels from @habaneway (server-side Instagram access; thumbnails come through our own address).
+(function () {
+  var track = document.querySelector('.reels__track');
+  if (!track) return;
+  var base = window.HABANE_CONFIG.baseUrl.replace(/\/+$/, '');
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  fetch(base + '/api/v1/reels')
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.success || r.data.source !== 'instagram' || !r.data.items.length) return;
+      track.innerHTML = r.data.items.map(function (i) {
+        var caption = (i.caption || '').replace(/\s+/g, ' ').trim() || 'Watch on Instagram';
+        return '<a class="reel-card" role="listitem" href="' + esc(i.permalink) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch this Instagram Reel (opens in a new tab)">' +
+          '<div class="reel-card__screen"><div class="reel-card__screen-bg"></div>' + (i.image_path ? '<img src="' + esc(base + i.image_path) + '" alt="" loading="lazy">' : '') +
+          '<span class="reel-card__platform">@habaneway</span><div class="reel-card__play">\u25B6</div></div>' +
+          '<div class="reel-card__info"><p class="reel-card__platform-name">Instagram Reel</p><p class="reel-card__caption">' + esc(caption.length > 90 ? caption.slice(0, 87) + '\u2026' : caption) + '</p></div></a>';
+      }).join('');
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
