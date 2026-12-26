@@ -1593,7 +1593,7 @@ if($('[data-newsletter-form]')) $('[data-newsletter-form]').onsubmit=e=>{
   if(statusEl) statusEl.textContent='Joining…';
   window.habaneApi.subscribeNewsletter({ email, consent_text:'I agree to receive HABÄNE updates.', source:'newsletter-hero' })
     .then(()=> wantsEarlyAccess ? window.habaneApi.registerEarlyAccess({ email, source:'newsletter-hero' }).catch(()=>{}) : null)
-    .then(()=>{ if(statusEl) statusEl.textContent='You are inside the movement.'; form.reset(); })
+    .then(()=>{ if(statusEl) statusEl.textContent='Almost done: check your inbox and confirm your email.'; form.reset(); })
     .catch(err=>{ if(statusEl) statusEl.textContent=(err && err.message) || 'Could not join right now.'; });
 };
 
@@ -2851,7 +2851,7 @@ document.addEventListener('click',e=>{
       var orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Subscribing…'; }
       api.subscribeNewsletter({ email: email, consent_text: 'I agree to receive the HABÄNE newsletter.', source: 'footer' })
-        .then(function () { toast('You\'re subscribed!'); emailInput.value = ''; if (btn) { btn.disabled = false; btn.textContent = orig; } })
+        .then(function () { toast('Check your inbox to confirm your email.'); emailInput.value = ''; if (btn) { btn.disabled = false; btn.textContent = orig; } })
         .catch(function (err) { toast(err.code === 'rate_limited' ? 'Too many attempts — try again shortly.' : (err.message || 'Subscription failed.')); if (btn) { btn.disabled = false; btn.textContent = orig; } });
     });
   });

@@ -2994,12 +2994,12 @@ if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches && !
       });
       const reply = await res.json();
       if (!reply.success) throw new Error(reply.error && reply.error.message);
-      submit.textContent = 'Subscribed ✓';
+      submit.textContent = 'Check your inbox ✓';
       if (note) note.textContent = 'No spam. Unsubscribe at any time.';
       submit.style.background = 'var(--aurora)';
       submit.style.color = 'var(--midnight-deep)';
       input.value = '';
-      input.placeholder = 'Welcome to the movement';
+      input.placeholder = 'Please confirm via the email we sent';
       input.disabled = true;
     } catch (err) {
       submit.disabled = false;

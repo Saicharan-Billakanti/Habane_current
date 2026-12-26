@@ -119,7 +119,7 @@
     var note = root.querySelector('[data-hs-subnote]'), email = f.querySelector('input').value.trim();
     note.textContent = 'Subscribing…';
     habaneApi.subscribeNewsletter({ email: email, consent_text: 'I agree to receive HABÄNE updates.', source: 'connect' })
-      .then(function () { note.textContent = 'You are inside the movement. Welcome!'; f.reset(); })
+      .then(function () { note.textContent = 'Almost done: check your inbox and confirm your email.'; f.reset(); })
       .catch(function (err) { note.textContent = (err && err.message) || 'Could not subscribe right now.'; });
   });
 
