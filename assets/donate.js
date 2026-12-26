@@ -1,7 +1,7 @@
 /* "Support HABÄNE" link. The address is saved in the admin (Content → Studio & Community → Donate / support link).
    Until one is saved nothing is shown. Added to the footer of every page and to the Connect area where there is one. */
 (function () {
-  var base = ((window.HABANE_CONFIG && window.HABANE_CONFIG.baseUrl) || 'https://habane-backend.my3-digital-in.workers.dev').replace(/\/+$/, '');
+  var base = ((window.HABANE_CONFIG && window.HABANE_CONFIG.baseUrl) || 'https://api.habaene.com').replace(/\/+$/, '');
   var KEY = 'habane_donate_v2';
 
   function show(once, monthly) {
