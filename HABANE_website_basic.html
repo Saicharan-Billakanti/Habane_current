@@ -3272,6 +3272,14 @@ document.addEventListener("DOMContentLoaded", () => {
           '<div class="reel-card__info"><p class="reel-card__platform-name">Instagram Reel</p><p class="reel-card__caption">' + esc(caption.length > 90 ? caption.slice(0, 87) + '\u2026' : caption) + '</p></div></a>';
       }).join('');
     })
+    .then(function () {
+      // Test only: open the page with ?reelsample=1 to add a full-frame sample card. Visitors never see it.
+      if (!/[?&]reelsample=1\b/.test(location.search)) return;
+      track.insertAdjacentHTML('beforeend', '<a class="reel-card" role="listitem" href="#reels" aria-label="Sample card for testing">' +
+        '<div class="reel-card__screen"><div class="reel-card__screen-bg"></div><img src="assets/new_products/Suitcases/suitcases_1.webp" alt="" loading="lazy" style="background:#fff;object-fit:contain">' +
+        '<span class="reel-card__platform">SAMPLE</span><div class="reel-card__play">\u25B6</div></div>' +
+        '<div class="reel-card__info"><p class="reel-card__platform-name">Test image</p><p class="reel-card__caption">Sample card to preview the layout.</p></div></a>');
+    })
     .catch(function () {});
 })();
 </script>
