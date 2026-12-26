@@ -171,6 +171,7 @@
                   <option value="DK">Denmark</option>
                   <option value="FI">Finland</option>
                   <option value="GB">United Kingdom</option>
+                  <option value="IN">India</option>
                   <option value="US">United States</option>
                   <option value="CA">Canada</option>
                   <option value="AU">Australia</option>
@@ -216,12 +217,24 @@
             </label>
           </div>
 
+          <!-- Payment method: only customers in India get a choice (rupees via Razorpay, or euros by card via Stripe) -->
+          <div class="checkout-section" id="co-pay" hidden>
+            <label class="same-as-shipping">
+              <input type="radio" name="co-provider" value="razorpay" checked />
+              Pay in rupees with UPI, cards or netbanking (Razorpay)
+            </label>
+            <label class="same-as-shipping">
+              <input type="radio" name="co-provider" value="stripe" />
+              Pay in euros by card (Stripe)
+            </label>
+          </div>
+
           <div class="checkout-error" id="co-error"></div>
 
           <button type="submit" class="checkout-submit" id="co-submit">
             Proceed to payment →
           </button>
-          <p class="checkout-notice">
+          <p class="checkout-notice" id="co-notice">
             You will be redirected to Stripe's secure payment page.<br />
             Prices are calculated server-side. VAT included.
           </p>
@@ -257,7 +270,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="assets/currency.js?v=3"></script>
   <script src="assets/donate.js?v=2"></script>
-  <script src="assets/api.js?v=161"></script>
+  <script src="assets/api.js?v=162"></script>
   <script>
     (function () {
       var api  = window.habaneApi;
@@ -418,7 +431,9 @@
         };
 
         var utm = window.habaneUtm ? window.habaneUtm() : {};
+        var provider = chosenProvider();
         var input = {
+          payment_provider:   provider,
           items:              items,
           email:              document.getElementById('co-email').value.trim(),
           currency:           window.habaneCurrency ? window.habaneCurrency.code() : undefined,
@@ -439,6 +454,19 @@
             // Store order number for success page polling
             try { sessionStorage.setItem('habane_last_order', session.order_number); } catch (e) {}
             try { sessionStorage.setItem('habane_last_email', input.email); } catch (e) {}
+
+            // India: open the Razorpay window; the order is marked paid when Razorpay confirms to our server.
+            if (session.payment_provider === 'razorpay') {
+              return api.openRazorpayCheckout(session, {
+                email: input.email,
+                name: (shippingAddress.first_name + ' ' + shippingAddress.last_name).trim(),
+                contact: shippingAddress.phone || ''
+              }).then(function () {
+                api.trackCart('checkout_completed', { cart_total: cart.subtotal(), cart_items: cart.get(), checkout_stage: 'completed' });
+                cart.clear();
+                window.location.href = 'checkout-success.html?order=' + encodeURIComponent(session.order_number) + '&email=' + encodeURIComponent(input.email);
+              });
+            }
 
             api.trackCart('checkout_completed', {
               cart_total: cart.subtotal(),
@@ -487,7 +515,28 @@
     })();
   </script>
 <script>
-(function(){var c=window.habaneCurrency;if(!c||c.code()==='EUR')return;var t=document.getElementById('co-total');if(!t||!t.parentNode)return;var n=document.createElement('p');n.style.cssText='font-size:11px;opacity:.65;margin:6px 0 0';n.textContent='Converted to '+c.code()+' from EUR. The payment page shows the exact amount before you pay.';t.parentNode.appendChild(n);})();
+(function () {
+  // Customers in India choose between Razorpay (rupees) and Stripe (euros); everyone else pays with Stripe.
+  var country = document.getElementById('co-country'), box = document.getElementById('co-pay'), notice = document.getElementById('co-notice');
+  try {
+    var saved = localStorage.getItem('habane_region');
+    if (saved === 'IN' && country.querySelector('option[value="IN"]')) country.value = 'IN';
+  } catch (e) {}
+  function chosenProvider() {
+    if (country.value !== 'IN') return 'stripe';
+    var r = document.querySelector('input[name="co-provider"]:checked');
+    return r ? r.value : 'razorpay';
+  }
+  function paint() {
+    box.hidden = country.value !== 'IN';
+    notice.firstChild.textContent = chosenProvider() === 'razorpay' ? "A secure Razorpay window opens for UPI, cards or netbanking. " : "You will be redirected to Stripe's secure payment page.";
+  }
+  country.addEventListener('change', paint);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="co-provider"]'), function (r) { r.addEventListener('change', paint); });
+  window.chosenProvider = chosenProvider;
+  paint();
+})();
+(function(){var c=window.habaneCurrency;if(!c||c.code()==='EUR')return;var t=document.getElementById('co-total');if(!t||!t.parentNode)return;var n=document.createElement('p');n.style.cssText='font-size:11px;opacity:.65;margin:8px 0 0;flex:0 0 100%;font-weight:400';n.textContent='Shown in '+c.code()+'. The payment page shows the exact amount before you pay.';t.parentNode.style.flexWrap='wrap';t.parentNode.appendChild(n);})();
 </script>
 </body>
 </html>

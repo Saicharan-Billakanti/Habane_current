@@ -55,6 +55,20 @@
     }
   }
 
+  /**
+   * For visitors shown rupees, use the fixed India price the admin set (if any).
+   * Prices are displayed by converting euros, so store the rupee price as its euro equivalent:
+   * it then shows as exactly that many rupees, and the cart adds up to what Razorpay will charge.
+   */
+  function inrPrice(p) {
+    var c = global.habaneCurrency;
+    if (p && p.price_inr > 0 && c && c.code() === 'INR') {
+      var rate = c.convert(1);
+      if (rate > 0) p.price = p.price_inr / rate;
+    }
+    return p;
+  }
+
   /* ─────────────────────────────────────────────
      HabaneApiError — mirrors sdk.ts HabaneApiError
   ───────────────────────────────────────────── */
@@ -141,7 +155,10 @@
      * @returns Promise<{ items, total, limit, offset }>
      */
     getProducts: function (params) {
-      return apiCall('GET', '/products', { query: params || {} });
+      return apiCall('GET', '/products', { query: params || {} }).then(function (r) {
+        if (r && r.items) r.items.forEach(inrPrice);
+        return r;
+      });
     },
 
     /**
@@ -150,7 +167,7 @@
      * @returns Promise<PublicProduct>
      */
     getProduct: function (slug) {
-      return apiCall('GET', '/products/' + encodeURIComponent(slug));
+      return apiCall('GET', '/products/' + encodeURIComponent(slug)).then(inrPrice);
     },
 
     // ── Orders ────────────────────────────────────
@@ -212,8 +229,9 @@
           var rzp = new global.Razorpay({
             key: session.razorpay_key_id,
             order_id: session.razorpay_order_id,
-            amount: Math.round(session.total * 100),
-            currency: session.currency || 'EUR',
+            // Razorpay takes the amount in paise; for India it is the rupee amount the server worked out.
+            amount: session.razorpay_amount || Math.round(session.total * 100),
+            currency: session.razorpay_currency || session.currency || 'EUR',
             name: 'HABÄNE',
             description: 'Order ' + session.order_number,
             prefill: prefill || {},
